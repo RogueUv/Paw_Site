@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-pq-ink: #1b1f22;
+  --color-pq-charcoal: #242a2e;
+  --color-pq-slate: #5b6469;
+  --color-pq-teal: #0e9384;
+  --color-pq-teal-dark: #0a6f65;
+  --color-pq-teal-soft: #d8efe9;
+  --color-pq-cream: #f6f1e7;
+  --color-pq-sand: #efe6d5;
+  --color-pq-line: #e7dece;
+  --color-pq-treat: #d99544;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--color-pq-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-pq-teal);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pq-teal);
+  outline-offset: 2px;
+}
+
+@keyframes pq-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pq-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pq-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-in {
+  animation: pq-toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in {
+  animation: pq-fade-in 0.25s ease-out;
+}
+
+.slide-in {
+  animation: pq-slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rise-in {
+  animation: pq-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

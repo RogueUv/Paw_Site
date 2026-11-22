@@ -1,0 +1,17 @@
+node_modules/
+.hwa/
+.vercel/
+.env*
+init.py
+init (*).py
+submit.py
+opencode.json
+hwa-start.*
+.DS_Store
+dist/
+.vercel
+.env*.local
+*.log
+dbg*.mjs
+shots*.mjs
+smoke.mjs
