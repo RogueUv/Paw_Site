@@ -38,7 +38,7 @@ export function CartPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Your cart</h1>
+        <h1 className="pq-display text-3xl font-extrabold sm:text-4xl">Your cart</h1>
         <p className="text-sm font-bold text-pq-slate">
           {count} item{count === 1 ? '' : 's'}
         </p>
@@ -149,10 +149,7 @@ export function CartPage() {
             </div>
           </dl>
 
-          <Link
-            to="/checkout"
-            className="mt-6 flex items-center justify-center gap-2 rounded-full bg-pq-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-pq-teal"
-          >
+          <Link to="/checkout" className="pq-button-primary mt-6 w-full px-6 py-4 text-sm">
             Proceed to checkout
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>

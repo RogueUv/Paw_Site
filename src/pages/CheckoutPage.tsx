@@ -1,10 +1,17 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CircleAlert, CreditCard, Lock, ShieldCheck, Truck, Wallet } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
 import { formatINR } from '../lib/format'
-import { saveOrder, submitOrder, type Order, type OrderCustomer, type OrderPayment } from '../lib/orders'
+import {
+  createIdempotencyKey,
+  saveOrder,
+  submitOrder,
+  type Order,
+  type OrderCustomer,
+  type OrderPayment,
+} from '../lib/orders'
 import { usePageTitle } from '../lib/usePageTitle'
 import { ProductVisual } from '../components/visuals/ProductVisual'
 
@@ -101,6 +108,11 @@ export function CheckoutPage() {
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const submittingRef = useRef(false)
+  const idempotencyKeyRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    idempotencyKeyRef.current = null
+  }, [items])
 
   function update(field: keyof FormState, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -165,18 +177,22 @@ export function CheckoutPage() {
 
     submittingRef.current = true
     setIsSubmitting(true)
+    if (!idempotencyKeyRef.current) idempotencyKeyRef.current = createIdempotencyKey()
 
     try {
-      const receipt = await submitOrder({
-        customer,
-        items: items.map((item) => ({
-          productId: item.productId,
-          qty: item.qty,
-          color: item.color,
-          difficulty: item.difficulty,
-        })),
-        payment,
-      })
+      const receipt = await submitOrder(
+        {
+          customer,
+          items: items.map((item) => ({
+            productId: item.productId,
+            qty: item.qty,
+            color: item.color,
+            difficulty: item.difficulty,
+          })),
+          payment,
+        },
+        idempotencyKeyRef.current,
+      )
 
       const order: Order = {
         id: receipt.orderId,
@@ -221,8 +237,8 @@ export function CheckoutPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-pq-teal">Checkout</p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Where should we send it?</h1>
+        <p className="pq-eyebrow">Checkout</p>
+        <h1 className="pq-display mt-3 text-3xl font-extrabold sm:text-4xl">Where should we send it?</h1>
         <p className="mt-3 text-sm leading-relaxed text-pq-slate">
           This is a demo store — no real payment is taken and no goods are shipped. Fill the form as you would for a
           real order.
@@ -549,7 +565,7 @@ export function CheckoutPage() {
             type="submit"
             disabled={isSubmitting}
             aria-busy={isSubmitting}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-pq-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-pq-teal disabled:cursor-wait disabled:opacity-65"
+            className="pq-button-primary mt-6 w-full px-6 py-4 text-sm disabled:cursor-wait disabled:opacity-65"
           >
             <ShieldCheck className="h-4 w-4" aria-hidden />
             {isSubmitting ? 'Placing order…' : 'Place demo order'}

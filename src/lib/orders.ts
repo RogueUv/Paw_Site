@@ -76,12 +76,24 @@ function getApiError(payload: unknown): string | undefined {
   return undefined
 }
 
-export async function submitOrder(request: OrderRequest): Promise<OrderReceipt> {
+export function createIdempotencyKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  const random = Math.random().toString(36).slice(2)
+  const time = Date.now().toString(36)
+  return `${time}-${random}-${Math.random().toString(36).slice(2)}`
+}
+
+export async function submitOrder(request: OrderRequest, idempotencyKey?: string): Promise<OrderReceipt> {
   let response: Response
   try {
     response = await fetch('/api/orders', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+      },
       body: JSON.stringify(request),
     })
   } catch {

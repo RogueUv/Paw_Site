@@ -21,13 +21,19 @@ interface LogoProps {
 
 export function Logo({ light = false, className }: LogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ''}`}>
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-pq-teal text-white shadow-[0_6px_16px_-6px_rgba(14,147,132,0.9)]">
-        <PawMark className="h-5 w-5" />
+    <span className={`inline-flex min-w-0 items-center gap-2 ${className ?? ''}`}>
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-pq-teal text-white shadow-[0_6px_16px_-6px_rgba(14,147,132,0.9)] sm:h-9 sm:w-9">
+        <PawMark className="h-4 w-4 sm:h-5 sm:w-5" />
       </span>
-      <span className={`text-[1.35rem] font-extrabold tracking-tight ${light ? 'text-white' : 'text-pq-ink'}`}>
+      <span
+        className={`truncate font-display text-[1.2rem] font-extrabold tracking-tight sm:text-[1.35rem] ${
+          light ? 'text-white' : 'text-pq-ink'
+        }`}
+      >
         PawQuest
-        <sup className={`ml-0.5 text-[0.55rem] font-bold tracking-normal ${light ? 'text-white/55' : 'text-pq-slate'}`}>
+        <sup className={`ml-0.5 align-super text-[0.5rem] font-bold tracking-normal sm:text-[0.55rem] ${
+          light ? 'text-white/55' : 'text-pq-slate'
+        }`}>
           ™
         </sup>
       </span>

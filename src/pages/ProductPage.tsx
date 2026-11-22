@@ -116,8 +116,8 @@ export function ProductPage() {
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Gallery */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <div className="overflow-hidden rounded-[2rem] bg-pq-cream">
+        <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+          <div className="overflow-hidden rounded-[2rem] border border-black/5 bg-pq-cream shadow-[var(--shadow-pq-card)]">
             <ProductVisual
               key={gallery[galleryIndex]}
               id={gallery[galleryIndex]}
@@ -126,7 +126,7 @@ export function ProductPage() {
             />
           </div>
           {gallery.length > 1 && (
-            <div className="no-scrollbar mt-4 flex gap-3 overflow-x-auto pb-1">
+            <div className="no-scrollbar mt-4 flex min-w-0 gap-3 overflow-x-auto pb-1">
               {gallery.map((visual, index) => (
                 <button
                   key={visual}
@@ -134,7 +134,7 @@ export function ProductPage() {
                   onClick={() => setGalleryIndex(index)}
                   aria-label={`Show view ${index + 1}`}
                   aria-current={galleryIndex === index}
-                  className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition ${
+                  className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 transition sm:h-20 sm:w-20 ${
                     galleryIndex === index
                       ? 'border-pq-teal shadow-[0_8px_20px_-12px_rgba(14,147,132,0.9)]'
                       : 'border-transparent opacity-75 hover:opacity-100'
@@ -148,13 +148,13 @@ export function ProductPage() {
         </div>
 
         {/* Buy box */}
-        <div>
+        <div className="min-w-0">
           {product.badge && (
             <span className="inline-flex rounded-full bg-pq-ink px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-wide text-white">
               {product.badge}
             </span>
           )}
-          <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{product.name}</h1>
+          <h1 className="pq-display mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{product.name}</h1>
           <p className="mt-3 text-base font-semibold text-pq-slate">{product.tagline}</p>
 
           <div className="mt-5 flex flex-wrap items-baseline gap-3">
@@ -248,14 +248,14 @@ export function ProductPage() {
               <button
                 type="button"
                 onClick={() => handleAdd(false)}
-                className="flex-1 rounded-full border border-pq-ink px-6 py-4 text-sm font-extrabold transition hover:-translate-y-0.5 hover:bg-pq-cream sm:text-base"
+                className="pq-button-secondary flex-1 px-6 py-4 text-sm sm:text-base"
               >
                 Add to Cart
               </button>
               <button
                 type="button"
                 onClick={() => handleAdd(true)}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-pq-ink px-6 py-4 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-pq-teal sm:text-base"
+                className="pq-button-primary flex-1 px-6 py-4 text-sm sm:text-base"
               >
                 Buy Now
                 <ArrowRight className="h-4 w-4" aria-hidden />
